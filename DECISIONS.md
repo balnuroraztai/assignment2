@@ -123,8 +123,21 @@ Nothing found in class.
 
 ### To revise before the Defence Quiz
 
-- Nothing marked weak today.
+- Worker cancellation in `internal/worker/worker.go`:
+  `case <-ctx.Done(): log.Println("Worker stopped"); return`
+- Waiting for the worker in `main.go`: `<-done`.
+- Shutdown timeout: 5 seconds, created using
+  `context.WithTimeout(context.Background(), 5*time.Second)`.
 
 ### What I changed after the checkpoint
 
-(Write it here after you fix things, then commit.)
+- Restored the original implementation after the temporary
+  checkpoint experiments.
+- Updated the project documentation and added the Week 4
+  checkpoint report.
+- Verified the server using the race detector.
+- Confirmed that all 1000 workload requests were successful
+  and the server reported 1001 requests, including /stats.
+- Verified graceful shutdown by running the compiled server
+  directly. The worker stopped, the server shut down
+  gracefully, and the exit code was 0.
